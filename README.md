@@ -15,6 +15,21 @@ kanmon（v0.5.1〜）が、宛先の AS・回線の種類（クラウド / CDN /
 - 利用者の kanmond は iptoasn.com には行かず、ここから 7 日ごとに `.sha256` を見て、変わっていれば取る
 - 形式と作り方は kanmon の [tools/asn-data/README.md](https://github.com/zephel01/kanmon/blob/main/tools/asn-data/README.md) を見てください
 
+## 既知の悪性パッケージの一覧（Release「mal-data」）
+
+kanmon（v0.5.9〜）が、npm・PyPI のパッケージを手元で照合するための一覧です。
+
+| ファイル | 中身 |
+|---|---|
+| `mal.kmal.gz` | KMAL1 形式（gzip、約 2.3MB）。エコシステム・名前・OSV の id・悪性の版 |
+| `mal.kmal.gz.minisig` | minisign 2（SLH-DSA）の署名。kanmond・kanmonctl は署名が合わない一覧を使わない |
+| `mal.kmal.gz.sha256` | 上の SHA-256 |
+
+- 更新：`.github/workflows/mal-data.yml` が毎日（4:43、日本時間）、OpenSSF Malicious Packages を取り、kanmon の `tools/mal-data/build_mal.py` で縮めて署名する。中身が変わったときだけ差し替える
+- 署名の秘密鍵は Secrets の `MINISIGN_SECRET_KEY`、公開鍵は Variables の `MINISIGN_PUBLIC_KEY`（kanmon に埋め込んだものと同じ）
+- 形式と鍵の扱いは kanmon の [docs/mal-data.md](https://github.com/zephel01/kanmon/blob/main/docs/mal-data.md) を見てください
+
 ## ライセンス
 
-元データは [iptoasn.com](https://iptoasn.com/) のもので、Public Domain（PDDL v1.0）です。
+- AS のデータ：元データは [iptoasn.com](https://iptoasn.com/) のもので、Public Domain（PDDL v1.0）です。
+- 悪性パッケージの一覧：元データは [OpenSSF Malicious Packages](https://github.com/ossf/malicious-packages)（Apache-2.0）です。
